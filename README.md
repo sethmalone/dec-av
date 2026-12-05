@@ -8,7 +8,7 @@ An evolving, public reference for the DEC audio system: architecture, equipment,
 
 ## Network terminology
 
-**DEC SoundGrid Network** is the standard name for the dedicated Ethernet network carrying SoundGrid traffic. Use **SoundGrid LAN** as its short label in diagrams. This is distinct from general internet connectivity and from other audio/control connections (such as AES50 and P16). The physical inter-switch cable path and exact device ports are not yet verified.
+**SoundGrid LAN** is the standard name for the dedicated Ethernet network carrying SoundGrid traffic. Use **SoundGrid LAN** as its short label in diagrams. This is distinct from general internet connectivity and from other audio/control connections (such as AES50 and P16). The physical inter-switch cable path and exact device ports are not yet verified.
 
 
 ## Website
