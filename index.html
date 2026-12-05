@@ -24,14 +24,15 @@ a:hover .device,a:focus .device{fill:#315777;stroke:#fff;stroke-width:4}
 <path class="wire speaker" d="M1150 237 H1200 V817 H1250"/>
 <path class="wire" d="M1450 237 H1360 V490 H400 V760"/>
 <path class="wire" d="M1600 292 V910 H1650 V970"/>
-<path class="wire" d="M1720 292 H1830 V1675 H1400"/>
+<path class="wire" d="M1720 292 H1830 V1696 H1080"/>
 <path class="wire monitor" d="M500 292 H720 V510 H920 V760"/>
-<!-- FOH SoundGrid LAN: three top-row devices join one bus feeding Netgear. -->
-<path class="wire" d="M390 1532 V1575 H1240 V1620"/>
+<!-- FOH SoundGrid LAN: the three devices join a horizontal bus, with one perpendicular drop to Netgear. -->
+<path class="wire" d="M390 1532 V1575 H1240"/>
 <path class="wire" d="M805 1532 V1575"/>
-<path class="wire" d="M1240 1532 V1575"/>
+<path class="wire" d="M1240 1532 V1575
+<path class="wire" d="M920 1575 V1640""/>
 <!-- AV FOH MacMini also has a separate main-network connection. -->
-<path class="wire main-net" d="M735 1532 V1600 H690 V1680 H650"/>
+<path class="wire main-net" d="M650 1476 H595 V1682 H550"/>
 <a href="#stageboxes" aria-label="2 × DL16 stage boxes details"><rect class="device" x="250" y="180" width="400" height="112" rx="16"/><text class="device-title" x="450" y="223" text-anchor="middle">2 × DL16 stage boxes</text><text class="device-sub" x="450" y="255" text-anchor="middle">AES50 stage I/O</text></a>
 <a href="#amplifier" aria-label="Amplifier details"><rect class="device" x="850" y="180" width="300" height="112" rx="16"/><text class="device-title" x="1000" y="223" text-anchor="middle">Amplifier</text><text class="device-sub" x="1000" y="255" text-anchor="middle">Main speaker power</text></a>
 <a href="#network" aria-label="TP-Link switch details"><rect class="device" x="1450" y="180" width="300" height="112" rx="16"/><text class="device-title" x="1600" y="223" text-anchor="middle">TP-Link switch</text><text class="device-sub" x="1600" y="255" text-anchor="middle">Stage switch</text></a>
@@ -42,10 +43,10 @@ a:hover .device,a:focus .device{fill:#315777;stroke:#fff;stroke-width:4}
 <a href="#console" aria-label="Main sound board details"><rect class="device" x="230" y="1420" width="320" height="112" rx="16"/><text class="device-title" x="390" y="1463" text-anchor="middle">Main sound board</text><text class="device-sub" x="390" y="1495" text-anchor="middle">Midas M32R</text></a>
 <a href="#network" aria-label="AV FOH MacMini details"><rect class="device" x="650" y="1420" width="310" height="112" rx="16"/><text class="device-title" x="805" y="1463" text-anchor="middle">AV FOH MacMini</text><text class="device-sub" x="805" y="1495" text-anchor="middle">Audio computer</text></a>
 <a href="#network" aria-label="ProPresenter MacMini details"><rect class="device" x="1080" y="1420" width="320" height="112" rx="16"/><text class="device-title" x="1240" y="1463" text-anchor="middle">ProPresenter MacMini</text><text class="device-sub" x="1240" y="1495" text-anchor="middle">Presentation computer</text></a>
-<a href="#network" aria-label="Netgear switch details"><rect class="device" x="1080" y="1620" width="320" height="112" rx="16"/><text class="device-title" x="1240" y="1663" text-anchor="middle">Netgear switch</text><text class="device-sub" x="1240" y="1695" text-anchor="middle">FOH network switch</text></a>
+<a href="#network" aria-label="Netgear switch details"><rect class="device" x="760" y="1640" width="320" height="100" rx="16"/><text class="device-title" x="920" y="1696" text-anchor="middle">Netgear switch</text></a>
 
 
-<a href="#network" aria-label="Main network details"><rect class="device" x="350" y="1640" width="300" height="85" rx="16"/><text class="device-title" x="500" y="1691" text-anchor="middle">Main network</text></a>
+<a href="#network" aria-label="Main network details"><rect class="device" x="250" y="1640" width="300" height="85" rx="16"/><text class="device-title" x="400" y="1691" text-anchor="middle">Main network</text></a>
 <path class="wire " d="M90 1935 H165"/><text class="legend" x="185" y="1942">SoundGrid LAN · Ethernet</text>
 <path class="wire aes" d="M520 1935 H595"/><text class="legend" x="615" y="1942">AES50 (shielded Cat5e)</text>
 <path class="wire speaker" d="M1060 1935 H1135"/><text class="legend" x="1155" y="1942">Speaker cable</text>
