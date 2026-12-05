@@ -6,7 +6,7 @@
 <header><div class="small">DEC · WORSHIP CENTER · AUDIO SYSTEMS · ALPHA</div><h1>Audio System Documentation</h1><p class="sub">A living guide to stage equipment, FOH control routing, the SoundGrid LAN, monitoring, and operating procedures. Click diagram components to jump to details.</p></header>
 <nav aria-label="Sections"><a href="#architecture">Architecture</a><a href="#equipment">Equipment</a><a href="#monitoring">Monitoring</a><a href="#operations">Operations</a><a href="#verification">To verify</a><a href="#security">Security</a></nav>
 <main><section class="notice"><strong>Alpha documentation:</strong> This draft treats the supplied equipment and connection information as factual. Cable types are color-coded; exact port assignments and unspecified links are not assumed. <strong>Public website:</strong> never upload passwords, authentication usernames, or sensitive configuration data.</section>
-<section id="architecture"><h2>Worship Center — bird’s-eye system architecture</h2><p>The diagram is a bird’s-eye (top-down) view of the Worship Center and is the primary architecture reference. It shows the backstage, stage, and FOH control from top to bottom, with color-coded physical connections. Unspecified cable types and port assignments are not assumed. The dedicated Ethernet network is called the SoundGrid LAN.</p><p class="diagram-hint">The enlarged diagram uses orthogonal cable routes that meet equipment at right angles, with a color legend below. Scroll horizontally on a phone; select a device for details.</p><div class="diagram"><svg viewBox="0 0 1900 2100" role="img" aria-label="Bird's-eye Worship Center equipment and color-coded connection diagram. Separate cable lanes keep lines and labels clear.">
+<section id="architecture"><h2>Worship Center — bird’s-eye system architecture</h2><p>The diagram is a bird’s-eye (top-down) view of the Worship Center and is the primary architecture reference. It shows the backstage, stage, and FOH control from top to bottom, with color-coded physical connections. Unspecified cable types and port assignments are not assumed. The dedicated Ethernet network is called the SoundGrid LAN.</p><p class="diagram-hint">The enlarged diagram has a pink main-network connection corridor at the right, leading to a cloud at the lower right. Scroll horizontally to see the full view. Scroll horizontally on a phone; select a device for details.</p><div class="diagram"><svg viewBox="0 0 2300 2100" role="img" aria-label="Bird's-eye Worship Center equipment and color-coded connection diagram. Separate cable lanes keep lines and labels clear.">
 <defs><style>
 .zone{fill:#14233a;stroke:#435c79;stroke-width:2.5}.zone-title{fill:#b7e6ff;font-size:32px;font-weight:750}.zone-sub{fill:#a9bfd6;font-size:20px}.zone-side{font-size:32px;letter-spacing:3px}
 .device{fill:#244363;stroke:#83c9f3;stroke-width:3}.device-title{fill:#fff;font-size:24px;font-weight:700}.device-sub{fill:#c7d9ea;font-size:19px}
@@ -18,6 +18,19 @@ a:hover .device,a:focus .device{fill:#315777;stroke:#fff;stroke-width:4}
 <rect class="zone" x="45" y="540" width="1810" height="600" rx="24"/><text class="zone-title zone-side" transform="translate(110 840) rotate(-90)" text-anchor="middle">STAGE</text>
 <rect class="zone" x="45" y="1240" width="1810" height="515" rx="24"/><text class="zone-title zone-side" transform="translate(110 1497.5) rotate(-90)" text-anchor="middle">FOH CONTROL</text>
 <rect class="zone" x="45" y="1810" width="1810" height="245" rx="24"/><text class="zone-title" x="85" y="1862">CONNECTION LEGEND</text><text class="zone-sub" x="85" y="1894">Line colors indicate connection type; paths are schematic, not cable runs</text>
+<!-- Main-network draft topology: all device branches use a right-side corridor. -->
+<path class="wire main-net" d="M1910 125 V1640 H2020"/>
+<path class="wire main-net" d="M650 200 H690 V125 H1910"/>
+<path class="wire main-net" d="M1150 200 H1190 V145 H1910"/>
+<path class="wire main-net" d="M1750 200 H1910"/>
+<path class="wire main-net" d="M570 817 H600 V690 H1910"/>
+<path class="wire main-net" d="M1080 817 H1110 V720 H1910"/>
+<path class="wire main-net" d="M1630 817 H1910"/>
+<path class="wire main-net" d="M1800 1026 H1910"/>
+<path class="wire main-net" d="M550 1476 H580 V1330 H1910"/>
+<path class="wire main-net" d="M960 1476 H990 V1355 H1910"/>
+<path class="wire main-net" d="M1400 1476 H1430 V1380 H1910"/>
+<path class="wire main-net" d="M1810 1476 H1910"/>
 <!-- Connections use generous dedicated lanes, with no inline text labels. -->
 <path class="wire aes" d="M230 1476 H145 V237 H250"/>
 <path class="wire unknown" d="M650 237 H850"/>
@@ -30,7 +43,7 @@ a:hover .device,a:focus .device{fill:#315777;stroke:#fff;stroke-width:4}
 <path class="wire " d="M390 1532 V1590 H1240 V1532"/>
 <path class="wire " d="M960 1476 H1080"/>
 <path class="wire " d="M1400 1476 H1510"/>
-<path class="wire main-net" d="M805 1532 V1650"/>
+
 <a href="#stageboxes" aria-label="2 × DL16 stage boxes details"><rect class="device" x="250" y="180" width="400" height="112" rx="16"/><text class="device-title" x="450" y="223" text-anchor="middle">2 × DL16 stage boxes</text><text class="device-sub" x="450" y="255" text-anchor="middle">AES50 stage I/O</text></a>
 <a href="#amplifier" aria-label="Amplifier details"><rect class="device" x="850" y="180" width="300" height="112" rx="16"/><text class="device-title" x="1000" y="223" text-anchor="middle">Amplifier</text><text class="device-sub" x="1000" y="255" text-anchor="middle">Main speaker power</text></a>
 <a href="#network" aria-label="TP-Link switch details"><rect class="device" x="1450" y="180" width="300" height="112" rx="16"/><text class="device-title" x="1600" y="223" text-anchor="middle">TP-Link switch</text><text class="device-sub" x="1600" y="255" text-anchor="middle">SoundGrid LAN</text></a>
@@ -42,8 +55,9 @@ a:hover .device,a:focus .device{fill:#315777;stroke:#fff;stroke-width:4}
 <a href="#network" aria-label="AV FOH MacMini details"><rect class="device" x="650" y="1420" width="310" height="112" rx="16"/><text class="device-title" x="805" y="1463" text-anchor="middle">AV FOH MacMini</text><text class="device-sub" x="805" y="1495" text-anchor="middle">SoundGrid LAN + main network</text></a>
 <a href="#network" aria-label="Netgear switch details"><rect class="device" x="1080" y="1420" width="320" height="112" rx="16"/><text class="device-title" x="1240" y="1463" text-anchor="middle">Netgear switch</text><text class="device-sub" x="1240" y="1495" text-anchor="middle">SoundGrid LAN</text></a>
 <a href="#network" aria-label="ProPresenter MacMini details"><rect class="device" x="1510" y="1420" width="300" height="112" rx="16"/><text class="device-title" x="1660" y="1463" text-anchor="middle">ProPresenter MacMini</text><text class="device-sub" x="1660" y="1495" text-anchor="middle">SoundGrid LAN</text></a>
-<a href="#network" aria-label="Main network details"><rect class="device" x="655" y="1650" width="300" height="75" rx="16"/><text class="device-title" x="805" y="1693" text-anchor="middle">Main network</text><text class="device-sub" x="805" y="1725" text-anchor="middle">Upstream equipment not shown</text></a>
 
+
+<a href="#network" aria-label="Main network cloud"><path d="M2045 1720 C2020 1720 2005 1698 2005 1675 C2005 1650 2025 1632 2050 1630 C2060 1592 2098 1572 2130 1582 C2155 1540 2215 1552 2230 1600 C2265 1600 2280 1635 2270 1660 C2270 1695 2248 1720 2215 1720 Z" fill="#244363" stroke="#f5a0c5" stroke-width="5"/><text x="2140" y="1640" class="device-title" text-anchor="middle">Main network</text><text x="2140" y="1674" class="device-sub" text-anchor="middle">Shared network</text></a>
 <path class="wire " d="M90 1935 H165"/><text class="legend" x="185" y="1942">SoundGrid LAN · Ethernet</text>
 <path class="wire aes" d="M550 1935 H625"/><text class="legend" x="645" y="1942">AES50</text>
 <path class="wire speaker" d="M820 1935 H895"/><text class="legend" x="915" y="1942">Speaker cable</text>
