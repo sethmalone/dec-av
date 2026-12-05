@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1510" role="img" aria-label="Worship Center audio architecture showing backstage DL16s, wireless microphones, wireless IEMs, stage instruments, P16 monitors, mains, and FOH network infrastructure">
+<defs><style>.zone{fill:#14233a;stroke:#435c79;stroke-width:2.5}.zone-title{fill:#b7e6ff;font-size:30px;font-weight:750;letter-spacing:2px}.device{fill:#244363;stroke:#83c9f3;stroke-width:3}.device-title{fill:#fff;font-size:23px;font-weight:700}.device-sub{fill:#c7d9ea;font-size:18px}.wire{fill:none;stroke:#69c9ff;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.wire.aes{stroke:#9ee2a7}.wire.analog{stroke:#f1d66e}.wire.speaker{stroke:#ffc18a}.wire.monitor{stroke:#c4a0ff}.wire.main-net{stroke:#f5a0c5}.wire.rf{stroke:#efa3ed;stroke-dasharray:2 12}.legend-title{fill:#fff;font-size:26px;font-weight:700}.legend{fill:#d5e2f2;font-size:20px}.legend-small{fill:#afc2d8;font-size:18px}a:hover .device,a:focus .device{fill:#315777;stroke:#fff;stroke-width:4}</style></defs>
+<rect class="zone" x="45" y="20" width="1810" height="330" rx="23"/><text class="zone-title" transform="translate(108 185) rotate(-90)" text-anchor="middle">BACKSTAGE</text>
+<rect class="zone" x="45" y="370" width="1810" height="425" rx="23"/><text class="zone-title" transform="translate(108 582.5) rotate(-90)" text-anchor="middle">STAGE</text>
+<rect class="zone" x="45" y="815" width="1810" height="105" rx="23"/><text class="zone-title" transform="translate(108 867.5) rotate(-90)" text-anchor="middle">MAINS</text>
+<rect class="zone" x="45" y="940" width="1810" height="365" rx="23"/><text class="zone-title" transform="translate(108 1122.5) rotate(-90)" text-anchor="middle">FOH CONTROL</text>
+<rect class="zone" x="45" y="1325" width="1810" height="165" rx="23"/><text class="legend-title" x="85" y="1363">CONNECTION LEGEND</text><text class="legend-small" x="85" y="1388">Line colors indicate connection types; schematic paths, not physical cable runs</text>
+<!-- All wires drawn before devices; routes use open lanes and terminate at box boundaries. -->
+<path class="wire aes" d="M 235 1030 H 140 V 122 H 245"/>
+<path class="wire analog" d="M 360 160 V 220"/>
+<path class="wire speaker" d="M 210 257 H 165 V 827 H 1560"/>
+<path class="wire speaker" d="M 320 827 V 843"/>
+<path class="wire speaker" d="M 630 827 V 843"/>
+<path class="wire speaker" d="M 940 827 V 843"/>
+<path class="wire speaker" d="M 1250 827 V 843"/>
+<path class="wire speaker" d="M 1560 827 V 843"/>
+<path class="wire analog" d="M 810 220 V 185 H 1090 V 160"/>
+<path class="wire analog" d="M 1245 160 V 220"/>
+<path class="wire analog" d="M 550 160 V 395 H 1160"/>
+<path class="wire analog" d="M 410 395 V 435"/>
+<path class="wire analog" d="M 660 395 V 435"/>
+<path class="wire analog" d="M 910 395 V 435"/>
+<path class="wire analog" d="M 1160 395 V 435"/>
+<path class="wire monitor" d="M 1180 160 V 332 H 1545 V 522 H 1510"/>
+<path class="wire monitor" d="M 510 522 H 560"/>
+<path class="wire monitor" d="M 760 522 H 810"/>
+<path class="wire monitor" d="M 1010 522 H 1060"/>
+<path class="wire monitor" d="M 1260 522 H 1310"/>
+<path class="wire " d="M 1620 265 H 1790 V 1130 H 1660"/>
+<path class="wire " d="M 1550 265 V 650 H 685 V 625"/>
+<path class="wire " d="M 1155 625 V 650"/>
+<path class="wire " d="M 270 1070 V 1130 H 1590"/>
+<path class="wire " d="M 715 1070 V 1130"/>
+<path class="wire " d="M 1135 1070 V 1130"/>
+<path class="wire main-net" d="M 300 1070 V 1240 H 1590"/>
+<path class="wire main-net" d="M 745 1070 V 1240"/>
+<path class="wire main-net" d="M 1165 1070 V 1240"/>
+<path class="wire analog" d="M 1485 1070 V 1185 H 340 V 1070"/>
+<path class="wire rf" d="M 1245 295 V 315 H 1740 V 715 H 550"/>
+<path class="wire rf" d="M 650 715 V 740"/>
+<path class="wire rf" d="M 900 715 V 740"/>
+<path class="wire rf" d="M 1150 715 V 740"/>
+<path class="wire rf" d="M 1400 715 V 740"/>
+<a href="#stageboxes"><rect class="device" x="245" y="70" width="1040" height="90" rx="14"/><text class="device-title" x="765" y="112" text-anchor="middle" style="font-size:29px">DL16s</text><text class="device-sub" x="765" y="137" text-anchor="middle">Stage I/O</text></a>
+<a href="#wireless"><rect class="device" x="660" y="220" width="300" height="75" rx="14"/><text class="device-title" x="810" y="254.5" text-anchor="middle" style="font-size:21px">Wireless Mic Receivers</text><text class="device-sub" x="810" y="279.5" text-anchor="middle">Mic 1 · Mic 2 · Mic 3</text></a>
+<a href="#amplifier"><rect class="device" x="210" y="220" width="300" height="75" rx="14"/><text class="device-title" x="360" y="254.5" text-anchor="middle" style="font-size:23px">Amplifier</text><text class="device-sub" x="360" y="279.5" text-anchor="middle">Main speaker power</text></a>
+<a href="#monitoring"><rect class="device" x="1100" y="220" width="290" height="75" rx="14"/><text class="device-title" x="1245" y="254.5" text-anchor="middle" style="font-size:20px">Wireless IEM Transmitters</text><text class="device-sub" x="1245" y="279.5" text-anchor="middle">Leader · M1 · M2 · M3</text></a>
+<a href="#network"><rect class="device" x="1470" y="200" width="300" height="65" rx="14"/><text class="device-title" x="1620" y="229.5" text-anchor="middle" style="font-size:23px">TP-Link switch</text><text class="device-sub" x="1620" y="254.5" text-anchor="middle">SoundGrid LAN</text></a>
+<a href="#stageboxes"><rect class="device" x="325" y="435" width="170" height="45" rx="14"/><text class="device-title" x="410" y="465.5" text-anchor="middle" style="font-size:22px">Piano</text></a>
+<a href="#stageboxes"><rect class="device" x="575" y="435" width="170" height="45" rx="14"/><text class="device-title" x="660" y="465.5" text-anchor="middle" style="font-size:22px">AG1</text></a>
+<a href="#stageboxes"><rect class="device" x="825" y="435" width="170" height="45" rx="14"/><text class="device-title" x="910" y="465.5" text-anchor="middle" style="font-size:22px">EG2</text></a>
+<a href="#stageboxes"><rect class="device" x="1075" y="435" width="170" height="45" rx="14"/><text class="device-title" x="1160" y="465.5" text-anchor="middle" style="font-size:22px">Bass</text></a>
+<a href="#monitoring"><rect class="device" x="310" y="500" width="200" height="44" rx="14"/><text class="device-title" x="410" y="530" text-anchor="middle" style="font-size:21px">P16 Keys</text></a>
+<a href="#monitoring"><rect class="device" x="560" y="500" width="200" height="44" rx="14"/><text class="device-title" x="660" y="530" text-anchor="middle" style="font-size:21px">P16 AG</text></a>
+<a href="#monitoring"><rect class="device" x="810" y="500" width="200" height="44" rx="14"/><text class="device-title" x="910" y="530" text-anchor="middle" style="font-size:21px">P16 EG</text></a>
+<a href="#monitoring"><rect class="device" x="1060" y="500" width="200" height="44" rx="14"/><text class="device-title" x="1160" y="530" text-anchor="middle" style="font-size:21px">P16 Bass</text></a>
+<a href="#monitoring"><rect class="device" x="1310" y="500" width="200" height="44" rx="14"/><text class="device-title" x="1410" y="530" text-anchor="middle" style="font-size:21px">P16 Drums</text></a>
+<a href="#network"><rect class="device" x="545" y="580" width="280" height="45" rx="14"/><text class="device-title" x="685" y="610.5" text-anchor="middle" style="font-size:21px">Tracks MacBook</text></a>
+<a href="#network"><rect class="device" x="1015" y="580" width="280" height="45" rx="14"/><text class="device-title" x="1155" y="610.5" text-anchor="middle" style="font-size:21px">Drums MacBook</text></a>
+<a href="#monitoring"><rect class="device" x="550" y="740" width="190" height="45" rx="14"/><text class="device-title" x="645" y="770.5" text-anchor="middle" style="font-size:21px">IEM Leader</text></a>
+<a href="#monitoring"><rect class="device" x="800" y="740" width="190" height="45" rx="14"/><text class="device-title" x="895" y="770.5" text-anchor="middle" style="font-size:21px">M1</text></a>
+<a href="#monitoring"><rect class="device" x="1050" y="740" width="190" height="45" rx="14"/><text class="device-title" x="1145" y="770.5" text-anchor="middle" style="font-size:21px">M2</text></a>
+<a href="#monitoring"><rect class="device" x="1300" y="740" width="190" height="45" rx="14"/><text class="device-title" x="1395" y="770.5" text-anchor="middle" style="font-size:21px">M3</text></a>
+<a href="#amplifier"><rect class="device" x="230" y="843" width="180" height="46" rx="14"/><text class="device-title" x="320" y="874" text-anchor="middle" style="font-size:21px">Far Left</text></a>
+<a href="#amplifier"><rect class="device" x="540" y="843" width="180" height="46" rx="14"/><text class="device-title" x="630" y="874" text-anchor="middle" style="font-size:21px">Left</text></a>
+<a href="#amplifier"><rect class="device" x="850" y="843" width="180" height="46" rx="14"/><text class="device-title" x="940" y="874" text-anchor="middle" style="font-size:21px">Sub</text></a>
+<a href="#amplifier"><rect class="device" x="1160" y="843" width="180" height="46" rx="14"/><text class="device-title" x="1250" y="874" text-anchor="middle" style="font-size:21px">Right</text></a>
+<a href="#amplifier"><rect class="device" x="1470" y="843" width="180" height="46" rx="14"/><text class="device-title" x="1560" y="874" text-anchor="middle" style="font-size:21px">Far Right</text></a>
+<a href="#console"><rect class="device" x="185" y="995" width="310" height="75" rx="14"/><text class="device-title" x="340" y="1029.5" text-anchor="middle" style="font-size:23px">Main sound board</text><text class="device-sub" x="340" y="1054.5" text-anchor="middle">Midas M32R</text></a>
+<a href="#network"><rect class="device" x="565" y="995" width="300" height="75" rx="14"/><text class="device-title" x="715" y="1029.5" text-anchor="middle" style="font-size:21px">2FOH Apps MacMini</text><text class="device-sub" x="715" y="1054.5" text-anchor="middle">Audio computer</text></a>
+<a href="#network"><rect class="device" x="990" y="995" width="290" height="75" rx="14"/><text class="device-title" x="1135" y="1029.5" text-anchor="middle" style="font-size:20px">ProPresenter MacMini</text><text class="device-sub" x="1135" y="1054.5" text-anchor="middle">Presentation computer</text></a>
+<a href="#wireless"><rect class="device" x="1360" y="995" width="300" height="75" rx="14"/><text class="device-title" x="1510" y="1029.5" text-anchor="middle" style="font-size:19px">Wireless Mic Receivers</text><text class="device-sub" x="1510" y="1054.5" text-anchor="middle">Leader Mic · Speaker Mic</text></a>
+<a href="#network"><rect class="device" x="1590" y="1100" width="240" height="60" rx="14"/><text class="device-title" x="1710" y="1127" text-anchor="middle" style="font-size:20px">Netgear switch</text><text class="device-sub" x="1710" y="1152" text-anchor="middle">SoundGrid LAN</text></a>
+<a href="#network"><rect class="device" x="1590" y="1210" width="240" height="60" rx="14"/><text class="device-title" x="1710" y="1237" text-anchor="middle" style="font-size:20px">Campus Network</text><text class="device-sub" x="1710" y="1262" text-anchor="middle">16-port switch</text></a>
+<path class="wire " d="M 90 1412 H 165"/>
+<text class="legend" x="185" y="1419">SoundGrid LAN · Ethernet</text>
+<path class="wire aes" d="M 680 1412 H 755"/>
+<text class="legend" x="775" y="1419">AES50 (shielded Cat5e)</text>
+<path class="wire speaker" d="M 1270 1412 H 1345"/>
+<text class="legend" x="1365" y="1419">Speaker cable</text>
+<path class="wire monitor" d="M 90 1454 H 165"/>
+<text class="legend" x="185" y="1461">Ultranet P16 feed</text>
+<path class="wire analog" d="M 680 1454 H 755"/>
+<text class="legend" x="775" y="1461">Balanced XLR · analog</text>
+<path class="wire main-net" d="M 1270 1454 H 1345"/>
+<text class="legend" x="1365" y="1461">Campus Network</text>
+</svg>
