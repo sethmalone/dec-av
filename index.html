@@ -6,76 +6,91 @@
 <header><div class="small">DEC · WORSHIP CENTER · AUDIO SYSTEMS · ALPHA</div><h1>Audio System Documentation</h1><p class="sub">A living guide to stage equipment, FOH control routing, the SoundGrid LAN, monitoring, and operating procedures. Click diagram components to jump to details.</p></header>
 <nav aria-label="Sections"><a href="#architecture">Architecture</a><a href="#equipment">Equipment</a><a href="#monitoring">Monitoring</a><a href="#operations">Operations</a><a href="#verification">To verify</a><a href="#security">Security</a></nav>
 <main><section class="notice"><strong>Alpha documentation:</strong> This draft treats the supplied equipment and connection information as factual. Cable types are color-coded; exact port assignments and unspecified links are not yet documented. <strong>Public website:</strong> never upload passwords, authentication usernames, or sensitive configuration data.</section>
-<section id="architecture"><h2>Worship Center — bird’s-eye system architecture</h2><p>The diagram is a bird’s-eye (top-down) view of the Worship Center and is the primary architecture reference. It shows the backstage, stage, and FOH control from top to bottom, with color-coded physical connections. Unspecified cable types and port assignments are not yet documented. The dedicated Ethernet network is called the SoundGrid LAN.</p><p class="diagram-hint">The enlarged diagram uses orthogonal cable routes that meet equipment at right angles, with a color legend below. Scroll horizontally on a phone; select a device for details.</p><div class="diagram"><svg viewBox="0 0 1900 1470" role="img" aria-label="Bird's-eye Worship Center equipment and color-coded connection diagram. Separate cable lanes keep lines and labels clear.">
-<defs><style>
-.zone{fill:#14233a;stroke:#435c79;stroke-width:2.5}.zone-title{fill:#b7e6ff;font-size:32px;font-weight:750}.zone-sub{fill:#a9bfd6;font-size:20px}.zone-side{font-size:32px;letter-spacing:3px}
-.device{fill:#244363;stroke:#83c9f3;stroke-width:3}.device-title{fill:#fff;font-size:24px;font-weight:700}.device-sub{fill:#c7d9ea;font-size:19px}
-.wire{fill:none;stroke:#69c9ff;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.wire.aes{stroke:#9ee2a7}.wire.analog{stroke:#f1d66e}.wire.speaker{stroke:#ffc18a}.wire.monitor{stroke:#c4a0ff}.wire.main-net{stroke:#f5a0c5}.wire.unknown{stroke:#aab3c4;stroke-dasharray:6 13}
-.legend-title{fill:#fff;font-size:26px;font-weight:700}.legend{fill:#d5e2f2;font-size:21px}.legend-small{fill:#afc2d8;font-size:19px}
-a:hover .device,a:focus .device{fill:#315777;stroke:#fff;stroke-width:4}
-</style></defs>
-<rect class="zone" x="45" y="35" width="1810" height="285.6" rx="24"/><text class="zone-title zone-side" transform="translate(110 177.8) rotate(-90)" text-anchor="middle">BACKSTAGE</text>
-<rect class="zone" x="45" y="368.2" width="1810" height="333.2" rx="24"/><text class="zone-title zone-side" transform="translate(110 534.8) rotate(-90)" text-anchor="middle">STAGE</text>
-<rect class="zone" x="45" y="762.6" width="1810" height="129.2" rx="24"/><text class="zone-title zone-side" transform="translate(110 827.2) rotate(-90)" text-anchor="middle">MAINS</text>
-<rect class="zone" x="45" y="908.8" width="1810" height="357" rx="24"/><text class="zone-title zone-side" transform="translate(110 1087.3) rotate(-90)" text-anchor="middle">FOH CONTROL</text>
-<rect class="zone" x="45" y="1289.6" width="1810" height="163.2" rx="24"/><text class="zone-title" x="85" y="1325">CONNECTION LEGEND</text><text class="zone-sub" x="85" y="1346.7">Line colors indicate connection type; paths are schematic, not cable runs</text>
-<!-- Connection routes meet device edges perpendicularly; paths are schematic. -->
-
-<path class="wire aes" d="M 230 1076.1 H 145 V 172.4 H 750"/>
-<path class="wire analog" d="M 850 209.8 V 269.6 H 600"/>
-<path class="wire speaker" d="M 300 270.3 H 175 V 838.1 H 1610"/>
-<path class="wire" d="M 1600 209.8 V 643.6 H 700 V 604.2"/>
-<!-- Drums and Tracks MacBooks share the same schematic SoundGrid LAN bus. -->
-<path class="wire" d="M 1280 604.2 V 643.6"/>
-<path class="wire" d="M 1750 171 H 1830 V 1140 H 1800"/>
-<!-- Ultranet originates at a DL16, enters P16 Drums, then daisy-chains toward Keys. -->
-<path class="wire monitor" d="M 1050 209.8 V 269.6 H 1450 V 432.8"/>
-<path class="wire monitor" d="M 1350 454.6 H 1300"/>
-<path class="wire monitor" d="M 1100 454.6 H 1050"/>
-<path class="wire monitor" d="M 850 454.6 H 800"/>
-<path class="wire monitor" d="M 600 454.6 H 550"/>
-<!-- Shared FOH SoundGrid bus -->
-<path class="wire" d="M 420 1114.2 V 1140 H 1500"/>
-<path class="wire" d="M 835 1114.2 V 1140"/>
-<path class="wire" d="M 1270 1114.2 V 1140"/>
-
-<!-- Campus Network bus: independent pink drops from all three FOH devices. -->
-<path class="wire main-net" d="M 360 1114.2 V 1228.4 H 1500"/>
-<path class="wire main-net" d="M 775 1114.2 V 1228.4"/>
-<path class="wire main-net" d="M 1210 1114.2 V 1228.4"/>
-<a href="#stageboxes" aria-label="DL16 1 stage box details"><rect class="device" x="750" y="133.6" width="190" height="76.2" rx="16"/><text class="device-title" x="845" y="163.5" text-anchor="middle">DL16 #1</text><text class="device-sub" x="845" y="184.6" text-anchor="middle">Stage I/O</text></a>
-<a href="#stageboxes" aria-label="DL16 2 stage box details"><rect class="device" x="960" y="133.6" width="190" height="76.2" rx="16"/><text class="device-title" x="1055" y="163.5" text-anchor="middle">DL16 #2</text><text class="device-sub" x="1055" y="184.6" text-anchor="middle">Stage I/O</text></a>
-<a href="#amplifier" aria-label="Amplifier details"><rect class="device" x="300" y="232.2" width="300" height="76.2" rx="16"/><text class="device-title" x="450" y="261.4" text-anchor="middle">Amplifier</text><text class="device-sub" x="450" y="283.2" text-anchor="middle">Main speaker power</text></a>
-<a href="#network" aria-label="TP-Link switch details"><rect class="device" x="1450" y="133.6" width="300" height="76.2" rx="16"/><text class="device-title" x="1600" y="162.8" text-anchor="middle">TP-Link switch</text><text class="device-sub" x="1600" y="184.6" text-anchor="middle">SoundGrid LAN</text></a>
-<a href="#network" aria-label="Tracks MacBook details"><rect class="device" x="570" y="541.6" width="260" height="62.6" rx="16"/><text class="device-title" x="700" y="577.6" text-anchor="middle">Tracks MacBook</text></a>
-<a href="#monitoring" aria-label="P16 Keys personal mixer details"><rect class="device" x="350" y="432.8" width="200" height="43.5" rx="14"/><text class="device-title" x="450" y="460" text-anchor="middle" style="font-size:22px">P16 Keys</text></a>
-<a href="#monitoring" aria-label="P16 AG personal mixer details"><rect class="device" x="600" y="432.8" width="200" height="43.5" rx="14"/><text class="device-title" x="700" y="460" text-anchor="middle" style="font-size:22px">P16 AG</text></a>
-<a href="#monitoring" aria-label="P16 EG personal mixer details"><rect class="device" x="850" y="432.8" width="200" height="43.5" rx="14"/><text class="device-title" x="950" y="460" text-anchor="middle" style="font-size:22px">P16 EG</text></a>
-<a href="#monitoring" aria-label="P16 Bass personal mixer details"><rect class="device" x="1100" y="432.8" width="200" height="43.5" rx="14"/><text class="device-title" x="1200" y="460" text-anchor="middle" style="font-size:22px">P16 Bass</text></a>
-<a href="#monitoring" aria-label="P16 Drums personal mixer details"><rect class="device" x="1350" y="432.8" width="200" height="43.5" rx="14"/><text class="device-title" x="1450" y="460" text-anchor="middle" style="font-size:22px">P16 Drums</text></a>
-<!-- Five speaker positions, left to right: Far Left, Left, Sub, Right, Far Right. -->
-<a href="#amplifier" aria-label="Far Left speaker position details"><rect class="device" x="220" y="813.6" width="220" height="49" rx="14"/><title>Far Left</title></a><text class="device-title" x="330" y="842.8" text-anchor="middle" style="font-size:21px">Far Left</text>
-<a href="#amplifier" aria-label="Left speaker position details"><rect class="device" x="540" y="813.6" width="220" height="49" rx="14"/><title>Left</title></a><text class="device-title" x="650" y="842.8" text-anchor="middle" style="font-size:21px">Left</text>
-<a href="#amplifier" aria-label="Sub speaker position details"><rect class="device" x="860" y="813.6" width="220" height="49" rx="14"/><title>Sub</title></a><text class="device-title" x="970" y="842.8" text-anchor="middle" style="font-size:21px">Sub</text>
-<a href="#amplifier" aria-label="Right speaker position details"><rect class="device" x="1180" y="813.6" width="220" height="49" rx="14"/><title>Right</title></a><text class="device-title" x="1290" y="842.8" text-anchor="middle" style="font-size:21px">Right</text>
-<a href="#amplifier" aria-label="Far Right speaker position details"><rect class="device" x="1500" y="813.6" width="220" height="49" rx="14"/><title>Far Right</title></a><text class="device-title" x="1610" y="842.8" text-anchor="middle" style="font-size:21px">Far Right</text>
-<a href="#network" aria-label="Drums MacBook details"><rect class="device" x="1150" y="541.6" width="260" height="62.6" rx="16"/><text class="device-title" x="1280" y="577.6" text-anchor="middle">Drums MacBook</text></a>
-<a href="#console" aria-label="Main sound board details"><rect class="device" x="230" y="1038" width="320" height="76.2" rx="16"/><text class="device-title" x="390" y="1067.2" text-anchor="middle">Main sound board</text><text class="device-sub" x="390" y="1089" text-anchor="middle">Midas M32R</text></a>
-<a href="#network" aria-label="AV FOH MacMini details"><rect class="device" x="650" y="1038" width="310" height="76.2" rx="16"/><text class="device-title" x="805" y="1067.2" text-anchor="middle">AV FOH MacMini</text><text class="device-sub" x="805" y="1089" text-anchor="middle">Audio computer</text></a>
-<a href="#network" aria-label="ProPresenter MacMini details"><rect class="device" x="1080" y="1038" width="320" height="76.2" rx="16"/><text class="device-title" x="1240" y="1067.2" text-anchor="middle">ProPresenter MacMini</text><text class="device-sub" x="1240" y="1089" text-anchor="middle">Presentation computer</text></a>
-<a href="#network" aria-label="Netgear switch details"><rect class="device" x="1500" y="1106" width="300" height="68" rx="16"/><text class="device-title" x="1650" y="1135.2" text-anchor="middle">Netgear switch</text><text class="device-sub" x="1650" y="1157.7" text-anchor="middle">SoundGrid LAN</text></a>
-
-
-<a href="#network" aria-label="Campus Network switch details"><rect class="device" x="1500" y="1201.2" width="300" height="54.4" rx="16"/><text class="device-title" x="1650" y="1221.6" text-anchor="middle">Campus Network</text><text class="device-sub" x="1650" y="1242.7" text-anchor="middle">16-port switch</text></a>
-<path class="wire" d="M90 1372 H165"/><text class="legend" x="185" y="1379">SoundGrid LAN · Ethernet</text>
-<path class="wire aes" d="M680 1372 H755"/><text class="legend" x="775" y="1379">AES50 (shielded Cat5e)</text>
-<path class="wire speaker" d="M1270 1372 H1345"/><text class="legend" x="1365" y="1379">Speaker cable</text>
-<path class="wire monitor" d="M90 1413 H165"/><text class="legend" x="185" y="1420">Ultranet P16 feed</text>
-<path class="wire analog" d="M680 1413 H755"/><text class="legend" x="775" y="1420">Balanced XLR · analog</text>
-<path class="wire main-net" d="M1270 1413 H1345"/><text class="legend" x="1365" y="1420">Campus Network</text>
-</svg></div><p class="small">Connection status: SoundGrid LAN and AES50 relationships are reported. Supplied equipment and connections are treated as factual for this draft. The purple connection shows one DL16 supplying the P16 mixers via Ultranet, with the P16s daisy-chained; the exact physical distribution is to be checked later. Gray dotted lines indicate other unspecified connection details. Cable paths are schematic, not measured physical runs. This is a bird’s-eye view of the Worship Center; equipment positions remain schematic. Tracks MacBook is stage right (left in this view).</p></section>
-<section id="equipment"><h2>Equipment and connections</h2><div class="grid"><article class="card" id="console"><h3>Midas M32R <span class="tag reported">Reported</span></h3><p>Front-of-house main sound board. Connected to the stage over AES50 and to the FOH control Netgear switch through its Waves SoundGrid card.</p></article><article class="card" id="stageboxes"><h3>Two Midas DL16 stage boxes <span class="tag reported">Reported</span></h3><p>Located in backstage. Their exact interconnection and output assignments are not yet established.</p></article><article class="card" id="amplifier"><h3>Amplifier and speakers <span class="tag inferred">Inferred route</span></h3><p>The main speakers and subwoofers connect to an amplifier in the stage rack. The likely upstream route is M32R → AES50 → DL16 → amplifier; the DL16-to-amplifier feed is to use balanced analog XLR cables; any intermediate DSP and exact ports remain unverified.</p></article><article class="card" id="network"><h3>SoundGrid LAN <span class="tag reported">Reported</span></h3><p>Tracks and Drums MacBooks connect through a TP-Link stage switch. A Netgear switch is in FOH control, connected to the M32R SoundGrid card and ProPresenter MacMini. These devices form the SoundGrid LAN. The AV front-of-house MacMini is connected to both the SoundGrid LAN and the campus network. The main-network connection type and upstream path remain to be documented. The TP-Link and Netgear switches are joined by an Ethernet connection on the SoundGrid LAN. ProPresenter also has separate internet access of unknown type.</p></article></div></section>
-<section id="monitoring"><h2>Personal monitoring</h2><div class="grid"><article class="card"><h3>Frontline vocalists</h3><p>Wireless in-ear bodypacks with phone-based mix control on DEC Audio Wi-Fi. Monitor names include Leader, M1, M2, and M3. Transmitter wiring and console bus assignments remain unknown.</p></article><article class="card"><h3>Backline musicians</h3><p>Wired P16-style personal mixers for drummer, bassist, electric guitarist, acoustic guitarist, and keyboardist. The diagram shows five P16 personal mixers across the top of the stage: Keys, AG (acoustic guitar), EG (electric guitar), Bass, and Drums. The DL16 Ultranet feed connects first to P16 Drums, with the remaining mixers daisy-chained from there. The exact mixer models, interconnection method, and any intermediate distribution equipment can be corrected after inspection.</p></article></div></section>
+<section id="architecture"><h2>Worship Center — bird’s-eye system architecture</h2><p>The diagram is a bird’s-eye (top-down) view of the Worship Center and is the primary architecture reference. It shows the backstage, stage, and FOH control from top to bottom, with color-coded physical connections. Unspecified cable types and port assignments are not yet documented. The dedicated Ethernet network is called the SoundGrid LAN.</p><p class="diagram-hint">The enlarged diagram uses orthogonal cable routes that meet equipment at right angles, with a color legend below. Scroll horizontally on a phone; select a device for details.</p><div class="diagram"><svg viewBox="0 0 1900 1510" role="img" aria-label="Worship Center audio architecture showing backstage DL16s, wireless microphones, wireless IEMs, stage instruments, P16 monitors, mains, and FOH network infrastructure">
+<defs><style>.zone{fill:#14233a;stroke:#435c79;stroke-width:2.5}.zone-title{fill:#b7e6ff;font-size:30px;font-weight:750;letter-spacing:2px}.device{fill:#244363;stroke:#83c9f3;stroke-width:3}.device-title{fill:#fff;font-size:23px;font-weight:700}.device-sub{fill:#c7d9ea;font-size:18px}.wire{fill:none;stroke:#69c9ff;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.wire.aes{stroke:#9ee2a7}.wire.analog{stroke:#f1d66e}.wire.speaker{stroke:#ffc18a}.wire.monitor{stroke:#c4a0ff}.wire.main-net{stroke:#f5a0c5}.wire.rf{stroke:#efa3ed;stroke-dasharray:2 12}.legend-title{fill:#fff;font-size:26px;font-weight:700}.legend{fill:#d5e2f2;font-size:20px}.legend-small{fill:#afc2d8;font-size:18px}a:hover .device,a:focus .device{fill:#315777;stroke:#fff;stroke-width:4}</style></defs>
+<rect class="zone" x="45" y="20" width="1810" height="330" rx="23"/><text class="zone-title" transform="translate(108 185) rotate(-90)" text-anchor="middle">BACKSTAGE</text>
+<rect class="zone" x="45" y="370" width="1810" height="425" rx="23"/><text class="zone-title" transform="translate(108 582.5) rotate(-90)" text-anchor="middle">STAGE</text>
+<rect class="zone" x="45" y="815" width="1810" height="105" rx="23"/><text class="zone-title" transform="translate(108 867.5) rotate(-90)" text-anchor="middle">MAINS</text>
+<rect class="zone" x="45" y="940" width="1810" height="365" rx="23"/><text class="zone-title" transform="translate(108 1122.5) rotate(-90)" text-anchor="middle">FOH CONTROL</text>
+<rect class="zone" x="45" y="1325" width="1810" height="165" rx="23"/><text class="legend-title" x="85" y="1363">CONNECTION LEGEND</text><text class="legend-small" x="85" y="1388">Line colors indicate connection types; schematic paths, not physical cable runs</text>
+<!-- All wires drawn before devices; routes use open lanes and terminate at box boundaries. -->
+<path class="wire aes" d="M 235 1030 H 140 V 122 H 245"/>
+<path class="wire analog" d="M 360 160 V 220"/>
+<path class="wire speaker" d="M 260 257 H 165 V 866 H 230"/>
+<path class="wire speaker" d="M 230 866 H 1650"/>
+<path class="wire analog" d="M 1470 160 V 184 H 1120 V 160"/>
+<path class="wire analog" d="M 825 160 V 220"/>
+<path class="wire analog" d="M 550 160 V 395 H 1160"/>
+<path class="wire analog" d="M 410 395 V 435"/>
+<path class="wire analog" d="M 660 395 V 435"/>
+<path class="wire analog" d="M 910 395 V 435"/>
+<path class="wire analog" d="M 1160 395 V 435"/>
+<path class="wire monitor" d="M 1180 160 V 332 H 1545 V 522 H 1510"/>
+<path class="wire monitor" d="M 510 522 H 560"/>
+<path class="wire monitor" d="M 760 522 H 810"/>
+<path class="wire monitor" d="M 1010 522 H 1060"/>
+<path class="wire monitor" d="M 1260 522 H 1310"/>
+<path class="wire " d="M 1620 265 H 1790 V 1130 H 1660"/>
+<path class="wire " d="M 1550 265 V 650 H 685 V 625"/>
+<path class="wire " d="M 1155 625 V 650"/>
+<path class="wire " d="M 270 1070 V 1130 H 1590"/>
+<path class="wire " d="M 715 1070 V 1130"/>
+<path class="wire " d="M 1135 1070 V 1130"/>
+<path class="wire main-net" d="M 300 1070 V 1240 H 1590"/>
+<path class="wire main-net" d="M 745 1070 V 1240"/>
+<path class="wire main-net" d="M 1165 1070 V 1240"/>
+<path class="wire analog" d="M 1485 1070 V 1185 H 340 V 1070"/>
+<path class="wire rf" d="M 960 275 V 715 H 1640"/>
+<path class="wire rf" d="M 650 715 V 740"/>
+<path class="wire rf" d="M 900 715 V 740"/>
+<path class="wire rf" d="M 1150 715 V 740"/>
+<path class="wire rf" d="M 1400 715 V 740"/>
+<a href="#stageboxes"><rect class="device" x="245" y="70" width="1040" height="90" rx="14"/><text class="device-title" x="765" y="112" text-anchor="middle" style="font-size:29px">DL16s</text><text class="device-sub" x="765" y="137" text-anchor="middle">Stage I/O</text></a>
+<a href="#wireless"><rect class="device" x="1400" y="95" width="300" height="65" rx="14"/><text class="device-title" x="1550" y="124.5" text-anchor="middle" style="font-size:21px">Wireless Mic Receivers</text><text class="device-sub" x="1550" y="149.5" text-anchor="middle">Mic 1 · Mic 2 · Mic 3</text></a>
+<a href="#amplifier"><rect class="device" x="210" y="220" width="300" height="75" rx="14"/><text class="device-title" x="360" y="254.5" text-anchor="middle" style="font-size:23px">Amplifier</text><text class="device-sub" x="360" y="279.5" text-anchor="middle">Main speaker power</text></a>
+<a href="#monitoring"><rect class="device" x="680" y="220" width="290" height="75" rx="14"/><text class="device-title" x="825" y="254.5" text-anchor="middle" style="font-size:20px">Wireless IEM Transmitters</text><text class="device-sub" x="825" y="279.5" text-anchor="middle">Leader · M1 · M2 · M3</text></a>
+<a href="#network"><rect class="device" x="1470" y="200" width="300" height="65" rx="14"/><text class="device-title" x="1620" y="229.5" text-anchor="middle" style="font-size:23px">TP-Link switch</text><text class="device-sub" x="1620" y="254.5" text-anchor="middle">SoundGrid LAN</text></a>
+<a href="#stageboxes"><rect class="device" x="325" y="435" width="170" height="45" rx="14"/><text class="device-title" x="410" y="465.5" text-anchor="middle" style="font-size:22px">Piano</text></a>
+<a href="#stageboxes"><rect class="device" x="575" y="435" width="170" height="45" rx="14"/><text class="device-title" x="660" y="465.5" text-anchor="middle" style="font-size:22px">AG1</text></a>
+<a href="#stageboxes"><rect class="device" x="825" y="435" width="170" height="45" rx="14"/><text class="device-title" x="910" y="465.5" text-anchor="middle" style="font-size:22px">EG2</text></a>
+<a href="#stageboxes"><rect class="device" x="1075" y="435" width="170" height="45" rx="14"/><text class="device-title" x="1160" y="465.5" text-anchor="middle" style="font-size:22px">Bass</text></a>
+<a href="#monitoring"><rect class="device" x="310" y="500" width="200" height="44" rx="14"/><text class="device-title" x="410" y="530" text-anchor="middle" style="font-size:21px">P16 Keys</text></a>
+<a href="#monitoring"><rect class="device" x="560" y="500" width="200" height="44" rx="14"/><text class="device-title" x="660" y="530" text-anchor="middle" style="font-size:21px">P16 AG</text></a>
+<a href="#monitoring"><rect class="device" x="810" y="500" width="200" height="44" rx="14"/><text class="device-title" x="910" y="530" text-anchor="middle" style="font-size:21px">P16 EG</text></a>
+<a href="#monitoring"><rect class="device" x="1060" y="500" width="200" height="44" rx="14"/><text class="device-title" x="1160" y="530" text-anchor="middle" style="font-size:21px">P16 Bass</text></a>
+<a href="#monitoring"><rect class="device" x="1310" y="500" width="200" height="44" rx="14"/><text class="device-title" x="1410" y="530" text-anchor="middle" style="font-size:21px">P16 Drums</text></a>
+<a href="#network"><rect class="device" x="545" y="580" width="280" height="45" rx="14"/><text class="device-title" x="685" y="610.5" text-anchor="middle" style="font-size:21px">Tracks MacBook</text></a>
+<a href="#network"><rect class="device" x="1015" y="580" width="280" height="45" rx="14"/><text class="device-title" x="1155" y="610.5" text-anchor="middle" style="font-size:21px">Drums MacBook</text></a>
+<a href="#monitoring"><rect class="device" x="550" y="740" width="190" height="45" rx="14"/><text class="device-title" x="645" y="770.5" text-anchor="middle" style="font-size:21px">IEM Leader</text></a>
+<a href="#monitoring"><rect class="device" x="800" y="740" width="190" height="45" rx="14"/><text class="device-title" x="895" y="770.5" text-anchor="middle" style="font-size:21px">M1</text></a>
+<a href="#monitoring"><rect class="device" x="1050" y="740" width="190" height="45" rx="14"/><text class="device-title" x="1145" y="770.5" text-anchor="middle" style="font-size:21px">M2</text></a>
+<a href="#monitoring"><rect class="device" x="1300" y="740" width="190" height="45" rx="14"/><text class="device-title" x="1395" y="770.5" text-anchor="middle" style="font-size:21px">M3</text></a>
+<a href="#amplifier"><rect class="device" x="230" y="843" width="180" height="46" rx="14"/><text class="device-title" x="320" y="874" text-anchor="middle" style="font-size:21px">Far Left</text></a>
+<a href="#amplifier"><rect class="device" x="540" y="843" width="180" height="46" rx="14"/><text class="device-title" x="630" y="874" text-anchor="middle" style="font-size:21px">Left</text></a>
+<a href="#amplifier"><rect class="device" x="850" y="843" width="180" height="46" rx="14"/><text class="device-title" x="940" y="874" text-anchor="middle" style="font-size:21px">Sub</text></a>
+<a href="#amplifier"><rect class="device" x="1160" y="843" width="180" height="46" rx="14"/><text class="device-title" x="1250" y="874" text-anchor="middle" style="font-size:21px">Right</text></a>
+<a href="#amplifier"><rect class="device" x="1470" y="843" width="180" height="46" rx="14"/><text class="device-title" x="1560" y="874" text-anchor="middle" style="font-size:21px">Far Right</text></a>
+<a href="#console"><rect class="device" x="185" y="995" width="310" height="75" rx="14"/><text class="device-title" x="340" y="1029.5" text-anchor="middle" style="font-size:23px">Main sound board</text><text class="device-sub" x="340" y="1054.5" text-anchor="middle">Midas M32R</text></a>
+<a href="#network"><rect class="device" x="565" y="995" width="300" height="75" rx="14"/><text class="device-title" x="715" y="1029.5" text-anchor="middle" style="font-size:21px">2FOH Apps MacMini</text><text class="device-sub" x="715" y="1054.5" text-anchor="middle">Audio computer</text></a>
+<a href="#network"><rect class="device" x="990" y="995" width="290" height="75" rx="14"/><text class="device-title" x="1135" y="1029.5" text-anchor="middle" style="font-size:20px">ProPresenter MacMini</text><text class="device-sub" x="1135" y="1054.5" text-anchor="middle">Presentation computer</text></a>
+<a href="#wireless"><rect class="device" x="1360" y="995" width="300" height="75" rx="14"/><text class="device-title" x="1510" y="1029.5" text-anchor="middle" style="font-size:19px">Wireless Mic Receivers</text><text class="device-sub" x="1510" y="1054.5" text-anchor="middle">Leader Mic · Speaker Mic</text></a>
+<a href="#network"><rect class="device" x="1590" y="1100" width="240" height="60" rx="14"/><text class="device-title" x="1710" y="1127" text-anchor="middle" style="font-size:20px">Netgear switch</text><text class="device-sub" x="1710" y="1152" text-anchor="middle">SoundGrid LAN</text></a>
+<a href="#network"><rect class="device" x="1590" y="1210" width="240" height="60" rx="14"/><text class="device-title" x="1710" y="1237" text-anchor="middle" style="font-size:20px">Campus Network</text><text class="device-sub" x="1710" y="1262" text-anchor="middle">16-port switch</text></a>
+<path class="wire " d="M 90 1412 H 165"/>
+<text class="legend" x="185" y="1419">SoundGrid LAN · Ethernet</text>
+<path class="wire aes" d="M 680 1412 H 755"/>
+<text class="legend" x="775" y="1419">AES50 (shielded Cat5e)</text>
+<path class="wire speaker" d="M 1270 1412 H 1345"/>
+<text class="legend" x="1365" y="1419">Speaker cable</text>
+<path class="wire monitor" d="M 90 1454 H 165"/>
+<text class="legend" x="185" y="1461">Ultranet P16 feed</text>
+<path class="wire analog" d="M 680 1454 H 755"/>
+<text class="legend" x="775" y="1461">Balanced XLR · analog</text>
+<path class="wire main-net" d="M 1270 1454 H 1345"/>
+<text class="legend" x="1365" y="1461">Campus Network</text>
+</svg></div><p class="small">Audio architecture working diagram. The purple connection shows one DL16 supplying the P16 mixers via Ultranet, with the P16s daisy-chained; the wired personal mixers are shown as a single daisy chain. Wireless IEM transmitters feed the four stage bodypacks over RF. Cable paths are schematic, not measured physical runs. This is a bird’s-eye view of the Worship Center; equipment positions remain schematic. Tracks MacBook is stage right (left in this view).</p></section>
+<section id="equipment"><h2>Equipment and connections</h2><div class="grid"><article class="card" id="console"><h3>Midas M32R <span class="tag reported">Reported</span></h3><p>Front-of-house main sound board. Connected to the stage over AES50 and to the FOH control Netgear switch through its Waves SoundGrid card.</p></article><article class="card" id="stageboxes"><h3>Two Midas DL16 stage boxes <span class="tag reported">Reported</span></h3><p>Located in backstage. Represented together as one DL16 stage I/O system, including stage instrument and wireless microphone inputs.</p></article><article class="card" id="amplifier"><h3>Amplifier and speakers <span class="tag inferred">Inferred route</span></h3><p>The main speakers and subwoofers connect to an amplifier in the stage rack. The likely upstream route is M32R → AES50 → DL16 → amplifier; the DL16-to-amplifier feed is to use balanced analog XLR cables; any intermediate DSP and exact ports remain unverified.</p></article><article class="card" id="network"><h3>SoundGrid LAN <span class="tag reported">Reported</span></h3><p>Tracks and Drums MacBooks connect through a TP-Link backstage switch. A Netgear switch is in FOH control, connected to the M32R SoundGrid card and ProPresenter MacMini. These devices form the SoundGrid LAN. The 2FOH Apps MacMini is connected to both the SoundGrid LAN and the campus network. The FOH campus network is shown with a separate 16-port switch. The TP-Link and Netgear switches are joined by an Ethernet connection on the SoundGrid LAN. ProPresenter is also connected to the campus network.</p></article></div></section>
+<section id="monitoring"><h2>Personal monitoring</h2><div class="grid"><article class="card"><h3>Frontline vocalists</h3><p>Wireless in-ear bodypacks with phone-based mix control on DEC Audio Wi-Fi. Monitor names include Leader, M1, M2, and M3. Wireless IEM transmitters are shown backstage, serving four stage bodypacks.</p></article><article class="card"><h3>Backline musicians</h3><p>Wired P16-style personal mixers for drummer, bassist, electric guitarist, acoustic guitarist, and keyboardist. The diagram shows five P16 personal mixers across the top of the stage: Keys, AG (acoustic guitar), EG (electric guitar), Bass, and Drums. The DL16 Ultranet feed connects first to P16 Drums, with the remaining mixers daisy-chained from there. The P16s are distinct from the wireless IEM bodypacks.</p></article></div></section>
 <section id="operations"><h2>Operating guide</h2><p class="small">Procedure draft — not yet approved for live use.</p><div class="grid"><article class="card"><h3>Before service</h3><p>Confirm rack power, console, stage boxes, and network equipment are operational. Verify input metering, speaker output, personal monitor feeds, and playback routing using approved local procedures. Detailed power-up order remains to be documented.</p></article><article class="card"><h3>When audio fails</h3><p>Identify whether the problem affects house speakers, one input, SoundGrid playback, or one monitor mix. Record what is affected and check the corresponding connection path. Avoid changing unverified routing or amplifier settings during a service.</p></article><article class="card"><h3>After service</h3><p>Use the team's existing shutdown process until a verified sequence is documented. Do not treat amplifier and console power order from this alpha guide.</p></article></div></section>
 <section id="verification"><h2>Next-visit verification list</h2><ol><li>Export and inspect a sanitized M32R scene: channels, buses, AES50 routing, outputs.</li><li>Trace the DL16 chain and the amplifier input cables; identify any DSP or crossover.</li><li>Check the DL16 Ultranet → daisy-chained P16 monitoring topology and identify any intermediate distribution equipment.</li><li>Trace wireless in-ear transmitter inputs and monitor buses.</li><li>Verify stage TP-Link to booth Netgear inter-switch link and SoundGrid LAN topology.</li><li>Determine DEC Audio Wi-Fi/control network connections and ProPresenter internet interface.</li><li>Document approved startup, shutdown, and quick troubleshooting procedures.</li><li>Add equipment photos only after checking for visible sensitive information.</li></ol></section>
 <section id="security"><h2>Public repository policy</h2><p>This site and its Git history are public. Do not publish passwords, usernames used for authentication, tokens, Wi-Fi credentials, sensitive infrastructure settings, or unredacted configuration backups. Human and AI contributors must follow <a href="AGENTS.md">AGENTS.md</a>, the repository <a href="README.md">README</a>, and the <a href="SECURITY.md">security policy</a>.</p></section></main><footer>DEC Audio · Alpha documentation · Verify before relying on unconfirmed connections</footer></body></html>
